@@ -481,6 +481,9 @@ class PornHubIE(PornHubBaseIE):
             r'All Comments\s*<span>\(([\d,.]+)\)', webpage, 'comment')
 
         def extract_list(meta_key):
+            if f"{meta_key}Wrapper" not in webpage:
+                # Prevent catastrophic regex backtracking if what we want isn't even in there
+                return
             div = self._search_regex(
                 rf'(?s)<div[^>]+\bclass=["\'].*?\b{meta_key}Wrapper[^>]*>(.+?)</div>',
                 webpage, meta_key, default=None)
